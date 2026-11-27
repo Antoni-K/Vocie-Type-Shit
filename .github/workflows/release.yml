@@ -1,0 +1,130 @@
+name: Release
+
+# Wydanie: git tag v0.1.0 && git push origin v0.1.0
+# Ręczne uruchomienie (bez publikacji) buduje paczki jako artefakty.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  linux:
+    name: Linux (AppImage, .deb, .tar.gz)
+    # starszy glibc = binarka działa na większej liczbie dystrybucji
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wersja z tagu zgadza się z Cargo.toml
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "tag ${GITHUB_REF_NAME} != Cargo.toml $v"; exit 1; }
+
+      - name: Zależności systemowe
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build i testy
+        run: |
+          cargo build --release --locked
+          cargo test --release --locked
+
+      - name: tar.gz + AppImage
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: |
+          curl -sSfL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          APPIMAGETOOL=$PWD/appimagetool packaging/linux/package.sh --no-build
+
+      - name: .deb
+        run: |
+          cargo install cargo-deb --locked
+          cargo deb --no-build --output dist/
+
+      - name: PKGBUILD (Arch)
+        run: cp packaging/arch/PKGBUILD dist/PKGBUILD
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: dist/*
+
+  windows:
+    name: Windows (instalator, .zip)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build i testy
+        run: |
+          cargo build --release --locked
+          cargo test --release --locked
+
+      - name: Wersja
+        id: ver
+        shell: bash
+        run: echo "v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" >> "$GITHUB_OUTPUT"
+
+      - name: Wersja przenośna (.zip)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist, pkg\Glosmod | Out-Null
+          Copy-Item target\release\glosmod.exe, README.md pkg\Glosmod\
+          Compress-Archive -Path pkg\Glosmod -DestinationPath "dist\Glosmod-${{ steps.ver.outputs.v }}-windows-x86_64-portable.zip"
+
+      - name: Instalator (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.v }}" packaging\windows\glosmod.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*
+
+  release:
+    name: Publikacja
+    needs: [linux, windows]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Sumy kontrolne
+        run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
+          body: |
+            ## Pobierz
+
+            | System | Plik |
+            |---|---|
+            | **Windows**: instalator | `Glosmod-*-setup.exe` |
+            | **Windows**: przenośna | `Glosmod-*-windows-x86_64-portable.zip` |
+            | **Linux**: dowolna dystrybucja | `Glosmod-*-x86_64.AppImage` |
+            | **Debian / Ubuntu / Mint** | `glosmod_*_amd64.deb` |
+            | **Arch / CachyOS / Manjaro** | `PKGBUILD` (`makepkg -si`) |
+            | **Linux**: archiwum | `glosmod-*-linux-x86_64.tar.gz` (`./install.sh`) |
+
+            Windows wymaga darmowego [VB-Audio Virtual Cable](https://vb-audio.com/Cable/).
+            Na Linuksie wirtualny mikrofon tworzy się sam.

@@ -18,6 +18,29 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 symphonia = { version = "0.5", default-features = false, features = ["mp3", "wav", "pcm", "ogg", "vorbis", "flac"] }
 
+[build-dependencies]
+winresource = "0.1"
+
+[package.metadata.deb]
+maintainer = "Antoni-K <Antoni-K@users.noreply.github.com>"
+copyright = "Antoni-K"
+section = "sound"
+priority = "optional"
+depends = "$auto, pulseaudio-utils"
+extended-description = """\
+Zmienia głos z mikrofonu w czasie rzeczywistym i wysyła go na wirtualny mikrofon \
+(Discord, gry, OBS). 15 gotowych głosów, własne efekty i soundboard (mp3/wav/ogg/flac). \
+Wirtualny mikrofon tworzy się automatycznie w PipeWire lub PulseAudio."""
+assets = [
+    ["target/release/glosmod", "usr/bin/", "755"],
+    ["packaging/linux/glosmod.desktop", "usr/share/applications/", "644"],
+    ["assets/icons/glosmod-48.png", "usr/share/icons/hicolor/48x48/apps/glosmod.png", "644"],
+    ["assets/icons/glosmod-128.png", "usr/share/icons/hicolor/128x128/apps/glosmod.png", "644"],
+    ["assets/icons/glosmod-256.png", "usr/share/icons/hicolor/256x256/apps/glosmod.png", "644"],
+    ["assets/logo.svg", "usr/share/icons/hicolor/scalable/apps/glosmod.svg", "644"],
+    ["README.md", "usr/share/doc/glosmod/README.md", "644"],
+]
+
 [profile.release]
 opt-level = 3
 lto = "thin"

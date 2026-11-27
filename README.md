@@ -15,13 +15,14 @@
   <img alt="100% Rust" src="https://img.shields.io/badge/100%25-Rust-b7410e?style=flat-square&logo=rust">
   <img alt="Platformy: Linux, Windows" src="https://img.shields.io/badge/Linux%20%C2%B7%20Windows-native-2f7bf5?style=flat-square">
   <img alt="Status: wczesna alfa" src="https://img.shields.io/badge/status-wczesna%20alfa-d69e2e?style=flat-square">
-  <img alt="Wersja 0.1.0" src="https://img.shields.io/badge/wersja-0.1.0-7c5cff?style=flat-square">
+  <a href="https://github.com/Antoni-K/Vocie-Type-Shit/releases/latest"><img alt="Najnowsze wydanie" src="https://img.shields.io/github/v/release/Antoni-K/Vocie-Type-Shit?style=flat-square&label=wydanie&color=7c5cff"></a>
 </p>
 
 <p align="center">
+  <a href="#pobierz">Pobierz</a> ·
   <a href="#funkcje">Funkcje</a> ·
   <a href="#szybki-start">Szybki start</a> ·
-  <a href="#instalacja">Instalacja</a> ·
+  <a href="#budowanie-ze-źródeł">Budowanie</a> ·
   <a href="#jak-używać">Jak używać</a> ·
   <a href="#soundboard">Soundboard</a> ·
   <a href="#pod-maską">Pod maską</a> ·
@@ -61,6 +62,22 @@
 
 > [!NOTE]
 > Glosmod to oryginalny projekt open source. Nie jest powiązany z żadnym komercyjnym zmieniaczem głosu.
+
+## Pobierz
+
+Gotowe paczki są w zakładce **[Releases](https://github.com/Antoni-K/Vocie-Type-Shit/releases/latest)**.
+
+| System | Paczka | Instalacja |
+|---|---|---|
+| **Windows 10 / 11** | `Glosmod-<wersja>-setup.exe` | uruchom instalator (bez uprawnień administratora) |
+| | `Glosmod-<wersja>-windows-x86_64-portable.zip` | rozpakuj i uruchom `glosmod.exe` |
+| **Dowolny Linux** | `Glosmod-<wersja>-x86_64.AppImage` | `chmod +x Glosmod-*.AppImage && ./Glosmod-*.AppImage` |
+| **Debian / Ubuntu / Mint** | `glosmod_<wersja>_amd64.deb` | `sudo apt install ./glosmod_*_amd64.deb` |
+| **Arch / CachyOS / Manjaro** | `PKGBUILD` | `makepkg -si` w katalogu z plikiem |
+| **Linux (archiwum)** | `glosmod-<wersja>-linux-x86_64.tar.gz` | rozpakuj i uruchom `./install.sh` (do `~/.local`, bez sudo) |
+
+Na Windowsie potrzebny jest jeszcze darmowy [VB-Audio Virtual Cable](https://vb-audio.com/Cable/):
+instalator na końcu zaproponuje otwarcie jego strony. Na Linuksie wirtualny mikrofon tworzy się sam.
 
 ## Funkcje
 
@@ -107,7 +124,7 @@ cargo test --release     # testy
 Potrzebujesz [Rusta](https://rustup.rs). Na Linuksie potrzebne są też nagłówki ALSA i `pactl`
 (szczegóły poniżej).
 
-## Instalacja
+## Budowanie ze źródeł
 
 ### Linux
 
@@ -135,11 +152,20 @@ Działa z PipeWire (przez `pipewire-pulse`) i z klasycznym PulseAudio.
    target\release\glosmod.exe
    ```
 
-### Gotowe pliki
+### Budowanie paczek
 
-Każdy push na `main` buduje program na Linuksa i Windowsa w
-[GitHub Actions](https://github.com/Antoni-K/Vocie-Type-Shit/actions/workflows/ci.yml).
-Gotowe pliki znajdziesz w sekcji **Artifacts** ostatniego udanego przebiegu.
+| Paczka | Polecenie |
+|---|---|
+| `.tar.gz` + AppImage | `packaging/linux/package.sh` (AppImage wymaga `appimagetool`) |
+| `.deb` | `cargo install cargo-deb && cargo deb` |
+| Arch | `cd packaging/arch && makepkg -si` |
+| Windows: instalator | `iscc packaging\windows\glosmod.iss` ([Inno Setup 6](https://jrsoftware.org/isinfo.php)) |
+
+Nowe wydanie robi się tagiem. GitHub Actions zbuduje wszystkie paczki i opublikuje je w Releases:
+
+```sh
+git tag v0.1.0 && git push origin v0.1.0
+```
 
 > [!IMPORTANT]
 > Glosmod jest we **wczesnej alfie**. Na Linuksie (PipeWire) jest przetestowany od mikrofonu
@@ -215,6 +241,8 @@ flowchart LR
 | [`src/presets.rs`](src/presets.rs) | gotowe głosy |
 | [`src/devices.rs`](src/devices.rs) | lista urządzeń, wirtualny mikrofon w PipeWire |
 | [`src/soundboard.rs`](src/soundboard.rs) | folder dźwięków i dekodowanie plików (z testami) |
+| [`packaging/`](packaging) | paczki: Linux (AppImage, tar.gz, `.desktop`), Arch (PKGBUILD), Windows (Inno Setup) |
+| [`.github/workflows/`](.github/workflows) | CI (build + testy) i Release (paczki po tagu `v*`) |
 
 ### Dla programistów
 

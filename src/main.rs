@@ -44,9 +44,16 @@ fn main() -> eframe::Result<()> {
         }
         return Ok(());
     }
+    let icon = eframe::egui::IconData {
+        rgba: include_bytes!("../assets/icon-64.rgba").to_vec(),
+        width: 64,
+        height: 64,
+    };
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
             .with_title("Glosmod – zmieniacz głosu")
+            .with_app_id("glosmod") // = glosmod.desktop na Linuksie
+            .with_icon(std::sync::Arc::new(icon))
             .with_inner_size([840.0, 860.0])
             .with_min_inner_size([700.0, 600.0]),
         ..Default::default()

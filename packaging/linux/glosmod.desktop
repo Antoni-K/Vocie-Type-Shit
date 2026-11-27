@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Glosmod
+GenericName=Zmieniacz głosu
+GenericName[en]=Voice changer
+Comment=Zmieniacz głosu i soundboard w czasie rzeczywistym
+Comment[en]=Real-time voice changer and soundboard
+Exec=glosmod
+Icon=glosmod
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;
+Keywords=voice;changer;soundboard;microphone;discord;głos;mikrofon;
+StartupWMClass=glosmod

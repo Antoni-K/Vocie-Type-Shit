@@ -1,0 +1,49 @@
+# Paczka dla Arch Linux / CachyOS / Manjaro.
+# Budowanie i instalacja:  makepkg -si
+pkgname=glosmod
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Zmieniacz głosu i soundboard w czasie rzeczywistym (PipeWire / PulseAudio)"
+arch=('x86_64')
+url="https://github.com/Antoni-K/Vocie-Type-Shit"
+license=('LicenseRef-unknown')
+depends=('alsa-lib' 'libpulse' 'gcc-libs' 'glibc' 'libxkbcommon' 'libglvnd' 'hicolor-icon-theme')
+optdepends=('pipewire-pulse: wirtualny mikrofon na PipeWire'
+            'wayland: natywne okno w sesji Wayland'
+            'libx11: okno w sesji X11')
+makedepends=('cargo')
+options=('!lto')
+_srcdir="Vocie-Type-Shit-$pkgver"
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+    cd "$_srcdir"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$_srcdir"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
+    cargo build --frozen --release
+}
+
+check() {
+    cd "$_srcdir"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo test --frozen --release
+}
+
+package() {
+    cd "$_srcdir"
+    install -Dm755 target/release/glosmod "$pkgdir/usr/bin/glosmod"
+    install -Dm644 packaging/linux/glosmod.desktop "$pkgdir/usr/share/applications/glosmod.desktop"
+    install -Dm644 assets/logo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/glosmod.svg"
+    for s in 48 128 256; do
+        install -Dm644 "assets/icons/glosmod-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/glosmod.png"
+    done
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
