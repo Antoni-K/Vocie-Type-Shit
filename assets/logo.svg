@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#5b3cf0"/>
+    </linearGradient>
+    <linearGradient id="hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="120" rx="56" fill="url(#hi)"/>
+  <!-- mikrofon -->
+  <rect x="104" y="52" width="48" height="96" rx="24" fill="#fff"/>
+  <path d="M84 120v6a44 44 0 0 0 88 0v-6" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  <path d="M128 170v24M104 200h48" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  <!-- fale -->
+  <path d="M60 92q-12 28 0 56M196 92q12 28 0 56" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="10" stroke-linecap="round"/>
+  <path d="M38 76q-22 44 0 88M218 76q22 44 0 88" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -2,7 +2,11 @@
 name = "glosmod"
 version = "0.1.0"
 edition = "2021"
-description = "Zmieniacz głosu w czasie rzeczywistym (Linux + Windows)"
+description = "Zmieniacz głosu i soundboard w czasie rzeczywistym dla Linuksa i Windowsa"
+repository = "https://github.com/Antoni-K/Vocie-Type-Shit"
+readme = "README.md"
+keywords = ["voice-changer", "soundboard", "audio", "pipewire", "discord"]
+categories = ["multimedia::audio"]
 
 [dependencies]
 anyhow = "1"

@@ -47,7 +47,7 @@ fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
             .with_title("Glosmod – zmieniacz głosu")
-            .with_inner_size([820.0, 720.0])
+            .with_inner_size([840.0, 860.0])
             .with_min_inner_size([700.0, 600.0]),
         ..Default::default()
     };

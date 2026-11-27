@@ -22,8 +22,12 @@ pub struct Sound {
     pub path: PathBuf,
 }
 
-/// ~/Muzyka/Glosmod (albo ~/.config/glosmod/dzwieki, jeśli brak folderu muzyki).
+/// Folder dźwięków: $GLOSMOD_SOUNDS_DIR, inaczej <Muzyka>/Glosmod
+/// (albo ~/.config/glosmod/dzwieki, jeśli brak folderu muzyki).
 pub fn sounds_dir() -> PathBuf {
+    if let Some(d) = std::env::var_os("GLOSMOD_SOUNDS_DIR") {
+        return PathBuf::from(d);
+    }
     dirs::audio_dir()
         .map(|d| d.join("Glosmod"))
         .or_else(|| dirs::config_dir().map(|d| d.join("glosmod").join("dzwieki")))

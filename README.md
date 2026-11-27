@@ -1,143 +1,232 @@
-# Glosmod
+<p align="center">
+  <img src="assets/logo.svg" width="128" height="128" alt="Logo Glosmod: biały mikrofon z falami dźwięku na fioletowym tle">
+</p>
 
-**Zmieniacz głosu i soundboard w czasie rzeczywistym dla Linuksa i Windowsa.**
+<h1 align="center">Glosmod</h1>
 
-Glosmod bierze dźwięk z Twojego mikrofonu, nakłada efekty i wysyła go na **wirtualny
-mikrofon**, który wybierasz w Discordzie, grze, OBS albo dowolnym innym programie.
-Przez ten sam mikrofon może też puszczać pliki mp3 i inne dźwięki z soundboardu.
+<p align="center">
+  <b>Zmieniacz głosu i soundboard w czasie rzeczywistym dla Linuksa i Windowsa.</b><br>
+  Mów jak demon, robot albo wiewiórka, puszczaj dźwięki na Discordzie i w grach.<br>
+  Natywny, szybki, w czystym Ruście.
+</p>
 
-Napisany w Ruście: jeden plik wykonywalny, bez dodatkowych środowisk, opóźnienie ok. 40–50 ms.
+<p align="center">
+  <a href="https://github.com/Antoni-K/Vocie-Type-Shit/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Antoni-K/Vocie-Type-Shit/ci.yml?branch=main&style=flat-square&label=CI"></a>
+  <img alt="100% Rust" src="https://img.shields.io/badge/100%25-Rust-b7410e?style=flat-square&logo=rust">
+  <img alt="Platformy: Linux, Windows" src="https://img.shields.io/badge/Linux%20%C2%B7%20Windows-native-2f7bf5?style=flat-square">
+  <img alt="Status: wczesna alfa" src="https://img.shields.io/badge/status-wczesna%20alfa-d69e2e?style=flat-square">
+  <img alt="Wersja 0.1.0" src="https://img.shields.io/badge/wersja-0.1.0-7c5cff?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#funkcje">Funkcje</a> ·
+  <a href="#szybki-start">Szybki start</a> ·
+  <a href="#instalacja">Instalacja</a> ·
+  <a href="#jak-używać">Jak używać</a> ·
+  <a href="#soundboard">Soundboard</a> ·
+  <a href="#pod-maską">Pod maską</a> ·
+  <a href="#rozwiązywanie-problemów">Problemy</a>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="docs/images/screenshot.png" width="100%" alt="Okno Glosmoda: wybór mikrofonu i wyjścia, aktywny głos Demon, suwaki efektów i soundboard z grającym dźwiękiem">
+  <br>
+  <sub>Glosmod w akcji: głos <b>Demon</b>, suwaki efektów i soundboard z grającym dźwiękiem.</sub>
+</p>
+
+<br>
+
+<table>
+  <tr>
+    <td width="25%" valign="top">
+      <h3>🎭 15 głosów</h3>
+      Demon, robot, kosmita, radio, jaskinia, 8-bit i więcej. Przełączasz je jednym klawiszem, w trakcie rozmowy.
+    </td>
+    <td width="25%" valign="top">
+      <h3>🔊 Soundboard</h3>
+      mp3, wav, ogg i flac grane prosto do mikrofonu, zmiksowane z głosem. Pliki przeciągasz na okno, a puszczasz z F1–F12.
+    </td>
+    <td width="25%" valign="top">
+      <h3>🎤 Wirtualny mikrofon</h3>
+      Na Linuksie tworzy się sam w PipeWire, bez instalowania sterowników. Na Windowsie działa z VB-Cable.
+    </td>
+    <td width="25%" valign="top">
+      <h3>⚡ Natywny i szybki</h3>
+      Jeden plik wykonywalny w Ruście. Opóźnienie ok. 40–50 ms, efekty liczone próbka po próbce.
+    </td>
+  </tr>
+</table>
+
+> [!NOTE]
+> Glosmod to oryginalny projekt open source. Nie jest powiązany z żadnym komercyjnym zmieniaczem głosu.
 
 ## Funkcje
 
-- **15 gotowych głosów**, przełączanych jednym klawiszem
-- **Własne ustawienia**: wysokość głosu (±12 półtonów), przester, robot, metal, 8-bit,
-  chorus, echo, pogłos, wielkość sali, filtry (radio, telefon, stłumiony, jasny)
-- **Soundboard**: pliki mp3, wav, ogg i flac grane prosto do wirtualnego mikrofonu,
-  zmiksowane z głosem
-- **Wirtualny mikrofon na Linuksie tworzony automatycznie** (PipeWire / PulseAudio), nic nie trzeba instalować
-- Odsłuch w słuchawkach, bramka szumów, przycisk „Bez efektów”
-- Zapamiętywanie urządzeń, głosu i ustawień między uruchomieniami
+### Gotowe głosy
+
+Normalny · Wiewiórka · Dziecko · Olbrzym · Demon · Robot · Kosmita · Radio · Telefon ·
+Jaskinia · Echo · Pod wodą · 8-bit · Duch · Megafon
+
+Pierwsze dziesięć ma skróty `1`–`0`. Zmiana głosu nie rusza głośności ani bramki szumów.
+
+### Własne ustawienia
+
+Każdy efekt ma osobny suwak, a głosy możesz dowolnie przerabiać.
+
+| Efekt | Co robi |
+|---|---|
+| **Wysokość** | ±12 półtonów, bez zmiany tempa mowy |
+| **Przester** | ciepłe nasycenie aż po ostry fuzz |
+| **Robot** | metaliczny, brzęczący rezonans |
+| **Metal / kosmita** | modulacja kołowa (ring modulator) |
+| **8-bit** | redukcja bitów i próbkowania |
+| **Chorus** | „kilka głosów naraz”, efekt podwodny |
+| **Echo** | opóźnienie ze sprzężeniem |
+| **Pogłos** + **wielkość sali** | od pokoju po katedrę (Freeverb) |
+| **Filtr** | radio, telefon, stłumiony, jasny |
+| **Bramka szumów** | ucisza tło, gdy nie mówisz |
+
+### Wygoda
+
+- **Odsłuch**: słyszysz siebie (i soundboard) w słuchawkach
+- **Bez efektów**: chwilowy powrót do naturalnego głosu jednym kliknięciem
+- **Pamięć ustawień**: urządzenia, głos i suwaki wracają przy następnym uruchomieniu
+- **Automatyczny resampling**, gdy mikrofon i wyjście mają różne częstotliwości próbkowania
+
+## Szybki start
+
+```sh
+git clone https://github.com/Antoni-K/Vocie-Type-Shit.git glosmod
+cd glosmod
+cargo run --release      # zbuduj i uruchom
+cargo test --release     # testy
+```
+
+Potrzebujesz [Rusta](https://rustup.rs). Na Linuksie potrzebne są też nagłówki ALSA i `pactl`
+(szczegóły poniżej).
 
 ## Instalacja
 
 ### Linux
 
-1. Zainstaluj zależności:
+| Dystrybucja | Zależności |
+|---|---|
+| Arch / CachyOS / Manjaro | `sudo pacman -S --needed rustup alsa-lib pipewire-pulse && rustup default stable` |
+| Debian / Ubuntu / Mint | `sudo apt install build-essential pkg-config libasound2-dev pulseaudio-utils`, a Rust z [rustup.rs](https://rustup.rs) |
+| Fedora | `sudo dnf install gcc pkgconf-pkg-config alsa-lib-devel pulseaudio-utils`, a Rust z [rustup.rs](https://rustup.rs) |
 
-   ```sh
-   # Arch / CachyOS / Manjaro
-   sudo pacman -S --needed rustup alsa-lib pipewire-pulse
-   rustup default stable
+```sh
+cargo build --release
+./target/release/glosmod
+```
 
-   # Debian / Ubuntu
-   sudo apt install build-essential pkg-config libasound2-dev pulseaudio-utils
-   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-   ```
-
-2. Pobierz i zbuduj:
-
-   ```sh
-   git clone https://github.com/Antoni-K/Vocie-Type-Shit.git glosmod
-   cd glosmod
-   cargo build --release
-   ```
-
-3. Uruchom:
-
-   ```sh
-   ./target/release/glosmod
-   ```
+Działa z PipeWire (przez `pipewire-pulse`) i z klasycznym PulseAudio.
 
 ### Windows
 
-> Wsparcie Windowsa jest na razie eksperymentalne: kod się kompiluje, ale nie był jeszcze
-> testowany na prawdziwym komputerze z Windowsem.
-
-1. Zainstaluj [Rust](https://rustup.rs). Instalator poprosi o „Visual Studio Build Tools”: zgódź się.
+1. Zainstaluj [Rust](https://rustup.rs). Instalator poprosi o *Visual Studio Build Tools*: zgódź się.
 2. Zainstaluj darmowy [VB-Audio Virtual Cable](https://vb-audio.com/Cable/) i zrestartuj komputer.
-3. Pobierz i zbuduj:
+3. Zbuduj i uruchom:
 
    ```bat
-   git clone https://github.com/Antoni-K/Vocie-Type-Shit.git glosmod
-   cd glosmod
    cargo build --release
+   target\release\glosmod.exe
    ```
 
-4. Uruchom `target\release\glosmod.exe`.
+### Gotowe pliki
+
+Każdy push na `main` buduje program na Linuksa i Windowsa w
+[GitHub Actions](https://github.com/Antoni-K/Vocie-Type-Shit/actions/workflows/ci.yml).
+Gotowe pliki znajdziesz w sekcji **Artifacts** ostatniego udanego przebiegu.
+
+> [!IMPORTANT]
+> Glosmod jest we **wczesnej alfie**. Na Linuksie (PipeWire) jest przetestowany od mikrofonu
+> po wirtualne wyjście. Wersja na Windowsa się kompiluje, ale nie przeszła jeszcze testów na
+> prawdziwym sprzęcie. Zgłoszenia błędów są mile widziane.
 
 ## Jak używać
 
 | | Linux | Windows |
 |---|---|---|
-| **Mikrofon** w Glosmodzie | Twój prawdziwy mikrofon | Twój prawdziwy mikrofon |
+| **Mikrofon** w Glosmodzie | Twój mikrofon | Twój mikrofon |
 | **Wyjście** w Glosmodzie | ★ Wirtualny mikrofon Glosmod | ★ CABLE Input |
-| **Mikrofon w Discordzie / grze** | Glosmod-Mikrofon | CABLE Output |
+| **Mikrofon w Discordzie / grze / OBS** | `Glosmod-Mikrofon` | `CABLE Output` |
 
-1. Wybierz mikrofon i wyjście według tabeli i kliknij **Start**.
-2. Kliknij jeden z głosów albo ustaw własny suwakami.
-3. Chcesz słyszeć siebie? Zaznacz **Odsłuch** i wybierz słuchawki.
+1. Wybierz mikrofon i wyjście według tabeli, kliknij **Start**.
+2. Wybierz głos albo ustaw własny suwakami.
+3. Chcesz się słyszeć? Zaznacz **Odsłuch** i wybierz słuchawki.
 
 Na Linuksie wirtualny mikrofon pojawia się po kliknięciu Start i znika po zamknięciu programu.
 
-## Głosy
-
-| Klawisz | Głos | Klawisz | Głos |
-|---|---|---|---|
-| 1 | Normalny | 9 | Telefon |
-| 2 | Wiewiórka | 0 | Jaskinia |
-| 3 | Dziecko | | Echo |
-| 4 | Olbrzym | | Pod wodą |
-| 5 | Demon | | 8-bit |
-| 6 | Robot | | Duch |
-| 7 | Kosmita | | Megafon |
-| 8 | Radio | | |
-
-Wybranie głosu nie zmienia ustawień głośności ani bramki szumów.
-
-## Soundboard
-
-1. Wrzuć pliki (mp3, wav, ogg, flac) do folderu **`Glosmod`** w swoim folderze muzyki
-   (np. `~/Music/Glosmod` albo `C:\Users\<Ty>\Music\Glosmod`). Możesz też po prostu
-   **przeciągnąć je na okno** programu.
-2. Kliknij **Start**: dźwięki lecą przez wirtualny mikrofon, więc bez tego nie zagrają.
-3. Kliknij dźwięk, żeby go puścić, i kliknij go jeszcze raz, żeby zatrzymać. Pierwsze 12 dźwięków ma skróty **F1–F12**.
-
-Kilka dźwięków może grać naraz. Ich głośność ustawiasz osobnym suwakiem. Opcja
-**„Efekty głosu na dźwiękach”** przepuszcza je też przez wybrany głos (np. mp3 jako Demon).
-Swoje dźwięki słyszysz u siebie tylko wtedy, gdy włączony jest odsłuch.
-
-## Skróty klawiszowe
+### Skróty klawiszowe
 
 | Klawisz | Działanie |
 |---|---|
-| `1`–`9`, `0` | pierwsze 10 głosów |
-| `F1`–`F12` | pierwsze 12 dźwięków z soundboardu |
+| `1` – `9`, `0` | pierwsze 10 głosów |
+| `F1` – `F12` | pierwsze 12 dźwięków z soundboardu |
 
 Skróty działają, gdy okno Glosmoda jest aktywne.
 
-## Rozwiązywanie problemów
+## Soundboard
 
-- **Znajomi nie słyszą efektów albo dźwięk się urywa**: w Discordzie wyłącz Krisp /
-  tłumienie szumów, wykrywanie echa i automatyczną regulację wzmocnienia.
-- **Słychać szum tła**: przesuń suwak **Bramka szumów** w prawo (np. na -50 dB).
-- **Piszczy albo wyje**: odsłuch włączony na głośnikach. Używaj słuchawek.
-- **Brak „Glosmod-Mikrofon” w Discordzie** (Linux): najpierw kliknij Start w Glosmodzie,
-  potem w Discordzie wejdź jeszcze raz w ustawienia głosu.
-- **Brak „CABLE Input”** (Windows): zainstaluj VB-Cable, zrestartuj komputer i kliknij „Odśwież”.
-- **Komunikaty ALSA / JACK w terminalu**: to tylko szum przy wykrywaniu urządzeń i nic nie psuje.
+1. Wrzuć pliki **mp3, wav, ogg lub flac** do folderu `Glosmod` w swoim folderze muzyki
+   (np. `~/Music/Glosmod` albo `C:\Users\<Ty>\Music\Glosmod`) albo **przeciągnij je na okno**.
+2. Kliknij **Start**: dźwięki idą przez wirtualny mikrofon.
+3. Kliknij dźwięk, żeby go zagrać, i kliknij jeszcze raz, żeby go zatrzymać.
 
-Ustawienia zapisują się w `~/.config/glosmod/settings.json` (Windows: `%APPDATA%\glosmod\settings.json`).
+Kilka dźwięków może grać naraz. Głośność soundboardu ma osobny suwak. Opcja
+**„Efekty głosu na dźwiękach”** przepuszcza je przez wybrany głos, więc np. mp3 zagra jako Demon.
+Folder możesz zmienić zmienną środowiskową `GLOSMOD_SOUNDS_DIR`.
 
-## Dla programistów
+## Pod maską
 
-```sh
-cargo test --release           # testy efektów i dekodowania
-cargo run --release            # uruchomienie z kompilacją
+```mermaid
+flowchart LR
+    MIC[🎤 Mikrofon] --> GATE[Bramka szumów]
+    GATE --> FX[Łańcuch efektów<br/>wysokość · filtr · przester · 8-bit<br/>robot · ring mod · chorus · echo · pogłos]
+    SB[🔊 Soundboard<br/>mp3 / wav / ogg / flac] -. opcjonalnie przez efekty .-> FX
+    FX --> MIX((+))
+    SB --> MIX
+    MIX --> RB[Bufor kołowy<br/>+ resampling]
+    RB --> OUT[Wirtualny mikrofon<br/>PipeWire / VB-Cable]
+    OUT --> APPS[Discord · gry · OBS]
 ```
 
-Tryb bez okna do testów na Linuksie: gra przez wirtualny mikrofon z podanego źródła PipeWire,
-opcjonalnie z plikiem dźwiękowym:
+- **Audio**: [cpal](https://github.com/RustAudio/cpal) (ALSA/PipeWire na Linuksie, WASAPI na Windowsie).
+  Wejście i wyjście to osobne strumienie połączone buforem bez blokad
+  ([ringbuf](https://github.com/agerasev/ringbuf)), z kontrolą zapełnienia, żeby opóźnienie nie rosło.
+- **Efekty**: własny DSP. Zmiana wysokości działa na dwóch głowicach czytających z przenikaniem,
+  filtry to kaskady biquadów RBJ, a pogłos to Freeverb.
+- **Wirtualny mikrofon (Linux)**: `module-null-sink` + `module-remap-source` przez `pactl`,
+  sprzątane przy zamknięciu programu.
+- **Dekodowanie**: [symphonia](https://github.com/pdeljanov/Symphonia), czysty Rust, bez ffmpeg.
+- **Interfejs**: [egui / eframe](https://github.com/emilk/egui).
+
+### Struktura projektu
+
+| Plik | Co robi |
+|---|---|
+| [`src/main.rs`](src/main.rs) | start programu, tryb `--headless` |
+| [`src/app.rs`](src/app.rs) | okno i obsługa interfejsu |
+| [`src/engine.rs`](src/engine.rs) | strumienie audio, bufor, resampling, odsłuch, miksowanie dźwięków |
+| [`src/dsp.rs`](src/dsp.rs) | efekty i łańcuch `VoiceProcessor` (z testami) |
+| [`src/presets.rs`](src/presets.rs) | gotowe głosy |
+| [`src/devices.rs`](src/devices.rs) | lista urządzeń, wirtualny mikrofon w PipeWire |
+| [`src/soundboard.rs`](src/soundboard.rs) | folder dźwięków i dekodowanie plików (z testami) |
+
+### Dla programistów
+
+```sh
+cargo test --release
+```
+
+Testy sprawdzają m.in., czy zmiana wysokości trafia w zadaną częstotliwość, czy żaden głos
+nie generuje NaN ani przesterów i czy każdy mieści się w budżecie czasu bloku audio.
+
+Tryb bez okna (Linux): przepuszcza dźwięk ze źródła PipeWire przez wirtualny mikrofon,
+opcjonalnie grając plik:
 
 ```sh
 ./target/release/glosmod --headless <źródło> <półtony> <sekundy> [plik.mp3]
@@ -150,19 +239,24 @@ rustup target add x86_64-pc-windows-gnu
 cargo build --release --target x86_64-pc-windows-gnu
 ```
 
-### Budowa projektu
+## Rozwiązywanie problemów
 
-| Plik | Co robi |
+| Problem | Rozwiązanie |
 |---|---|
-| `src/main.rs` | start programu, tryb `--headless` |
-| `src/app.rs` | okno (egui) |
-| `src/engine.rs` | strumienie audio (cpal), bufor, resampling, odsłuch, miksowanie dźwięków |
-| `src/dsp.rs` | efekty i łańcuch `VoiceProcessor` (z testami) |
-| `src/presets.rs` | gotowe głosy |
-| `src/devices.rs` | lista urządzeń, wirtualny mikrofon w PipeWire |
-| `src/soundboard.rs` | folder dźwięków, dekodowanie plików (symphonia) |
+| Znajomi nie słyszą efektów albo głos się urywa | W Discordzie wyłącz Krisp / tłumienie szumów, wykrywanie echa i automatyczne wzmocnienie |
+| Słychać szum tła | Przesuń **Bramkę szumów** w prawo (np. na -50 dB) |
+| Piszczy albo wyje | Odsłuch leci na głośniki. Używaj słuchawek |
+| Brak `Glosmod-Mikrofon` w Discordzie (Linux) | Najpierw kliknij **Start**, potem otwórz ponownie ustawienia głosu w Discordzie |
+| Brak `CABLE Input` (Windows) | Zainstaluj VB-Cable, zrestartuj komputer, kliknij **Odśwież** |
+| Komunikaty ALSA / JACK w terminalu | To tylko szum przy wykrywaniu urządzeń i nic nie psuje |
 
-Biblioteki: [cpal](https://github.com/RustAudio/cpal) (audio),
-[egui / eframe](https://github.com/emilk/egui) (okno),
-[symphonia](https://github.com/pdeljanov/Symphonia) (dekodowanie),
-[ringbuf](https://github.com/agerasev/ringbuf) (bufor między wejściem a wyjściem).
+Ustawienia zapisują się w `~/.config/glosmod/settings.json`
+(Windows: `%APPDATA%\glosmod\settings.json`).
+
+<br>
+
+<p align="center">
+  <img src="assets/logo.svg" width="28" height="28" alt="">
+  <br>
+  <sub>Glosmod · zrobione z ❤️ w Ruście</sub>
+</p>

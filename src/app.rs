@@ -71,6 +71,7 @@ pub struct App {
     cache: Cache,
     sound_volume: f32,
     fx_on_sounds: bool,
+    frames: u32,
 }
 
 impl App {
@@ -102,6 +103,7 @@ impl App {
             cache: Cache::default(),
             sound_volume: cfg.sound_volume.unwrap_or(1.0),
             fx_on_sounds: cfg.fx_on_sounds,
+            frames: 0,
             cfg,
         };
         app.sounds = soundboard::scan(&app.sound_dir);
@@ -460,8 +462,7 @@ impl eframe::App for App {
 
         egui::CentralPanel::default().show(ctx, |ui| {
           egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
-            ui.heading("Glosmod");
-            ui.add_space(4.0);
+            ui.add_space(2.0);
             ui.group(|ui| self.ui_devices(ui));
             ui.add_space(6.0);
 
@@ -484,18 +485,17 @@ impl eframe::App for App {
             });
 
             let sh = &self.engine.shared;
-            egui::Grid::new("meters").num_columns(2).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                let w = (ui.available_width() - 120.0) / 2.0;
                 ui.label("Wejście");
-                ui.add(egui::ProgressBar::new(sh.in_peak().min(1.0)).desired_height(8.0));
-                ui.end_row();
+                ui.add(egui::ProgressBar::new(sh.in_peak().min(1.0)).desired_width(w).desired_height(8.0));
                 ui.label("Wyjście");
-                ui.add(egui::ProgressBar::new(sh.out_peak().min(1.0)).desired_height(8.0));
-                ui.end_row();
+                ui.add(egui::ProgressBar::new(sh.out_peak().min(1.0)).desired_width(w).desired_height(8.0));
             });
 
             let status = if self.engine.running() {
                 let mut t = format!(
-                    "Działa · {} Hz → {} Hz · opóźnienie ≈ {:.0} ms",
+                    "Działa · wejście {} Hz · wyjście {} Hz · opóźnienie ≈ {:.0} ms",
                     self.engine.in_rate,
                     self.engine.out_rate,
                     self.engine.latency_ms()
@@ -525,6 +525,39 @@ impl eframe::App for App {
         });
 
         ctx.request_repaint_after(Duration::from_millis(33));
+        self.screenshot_mode(ctx);
+    }
+}
+
+impl App {
+    /// GLOSMOD_SCREENSHOT=plik.ppm: zapisuje zrzut okna i zamyka program (do dokumentacji).
+    fn screenshot_mode(&mut self, ctx: &egui::Context) {
+        let Some(path) = std::env::var_os("GLOSMOD_SCREENSHOT") else { return };
+        self.frames += 1;
+        if self.frames == 2 && std::env::var_os("GLOSMOD_DEMO").is_some() {
+            self.start();
+        }
+        if self.frames == 6 && std::env::var_os("GLOSMOD_DEMO").is_some() {
+            self.play_sound(2);
+        }
+        if self.frames == 40 {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot);
+        }
+        let shot = ctx.input(|i| {
+            i.raw.events.iter().find_map(|e| match e {
+                egui::Event::Screenshot { image, .. } => Some(image.clone()),
+                _ => None,
+            })
+        });
+        if let Some(img) = shot {
+            let [w, h] = img.size;
+            let mut ppm = format!("P6\n{w} {h}\n255\n").into_bytes();
+            for p in &img.pixels {
+                ppm.extend_from_slice(&[p.r(), p.g(), p.b()]);
+            }
+            let _ = std::fs::write(path, ppm);
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
     }
 }
 
